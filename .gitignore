@@ -1,0 +1,51 @@
+# ---- 密钥 ----
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# ---- 数据库 ----
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# ---- 生成物 ----
+*.log
+dist/
+build/
+
+# ---- Node ----
+node_modules/
+.next/
+out/
+
+# ---- 图片：仓库只收 WebP，原始 PNG / JPEG 不入库 ----
+*.png
+*.jpg
+*.jpeg
+
+# ---- IDE / 系统 ----
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+desktop.ini
+
+# ---- 临时 ----
+*_diag.py
+*.tmp
+draft_*/

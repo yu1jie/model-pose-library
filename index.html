@@ -515,6 +515,49 @@ img{display:block;max-width:100%}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important}
 }
+
+/* ---------- 手机端：侧滑防护、安全区与查看器手势 ---------- */
+html, body { overscroll-behavior-x: none; }
+.viewer { height: 100vh; height: 100dvh; overscroll-behavior: none; }
+.viewer-top {
+  height: calc(62px + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
+}
+.v-panel { padding-bottom: calc(34px + env(safe-area-inset-bottom)); }
+.v-stage { touch-action: pan-y; }
+.v-stage img { max-height: calc(100vh - 114px); max-height: calc(100dvh - 114px); }
+.v-swipe {
+  display: none;
+  margin: 0 0 12px;
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: #8A8A80;
+}
+@media (hover: none) { .v-swipe { display: block; } }
+@media (max-width: 760px) {
+  .viewer-top { height: calc(56px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 18px 0; }
+  .v-panel { padding-bottom: calc(30px + env(safe-area-inset-bottom)); }
+  .v-stage img { max-height: 58vh; max-height: 58dvh; }
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(26px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 10px);
+  z-index: 90;
+  max-width: 78vw;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #171714;
+  color: #F6F5F0;
+  font-size: 13px;
+  letter-spacing: .04em;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 </style>
 </head>
 <body>
@@ -1861,7 +1904,7 @@ img{display:block;max-width:100%}
   index.html            页面本体，相对路径引用图片
   assets/&lt;分类&gt;/*.webp  380 张 1080×1440 WebP
   无构建、无后端，双击 index.html 即可浏览。</pre></div><div><h4>使用说明</h4><ul><li>每帧一张 1080×1440 WebP，按分类存在 <code>assets/</code> 下，页面全部用相对路径引用。</li><li>三级筛选：系列 → 分类 → 姿势位。姿势位分站姿、坐姿、半蹲、半坐、跪姿、卧姿，另有倚靠与走姿；每一类的六个核心位都已补齐，可横向对比同一姿势在不同气质或场景里的差别。</li><li>气质系列统一浅灰底、柔光；场景系列保留真实环境与自然光方向，可直接对照现场复现；实用系列按拍摄需求分组，半身与全身是浅灰棚拍，楼梯与姿势卡带现场光；机位系列统一在街景里，只变机位高低。</li><li>要换风格或补动作，替换 <code>assets/&lt;分类&gt;/</code> 下同名 WebP 即可，页面无需改动。</li><li>图片由 AI 生成，人物为虚构模特，不涉及真实人物肖像；除网页字体外，全部资源随仓库分发。</li></ul></div></div></footer>
-<div class="viewer" id="viewer" hidden aria-modal="true" role="dialog" aria-label="查看大图与动作说明"><div class="viewer-top"><span class="v-count" id="vCount">01 / 380</span><button class="v-close" id="vClose" type="button">关闭</button></div><div class="viewer-body"><figure class="v-stage"><img id="vImg" src="" alt=""></figure><aside class="v-panel"><p class="v-code" id="vCode"></p><h2 class="v-name" id="vName"></h2><div class="v-sec"><h4>动作要点</h4><ul id="vPoints"></ul></div><div class="v-sec"><h4>拍摄提示</h4><p id="vTip"></p></div><p class="v-file" id="vFile"></p><div class="v-nav"><button id="vPrev" type="button">上一张</button><button id="vNext" type="button">下一张</button><button id="vFav" type="button" aria-pressed="false">收藏这一张</button></div></aside></div></div>
+<div class="viewer" id="viewer" hidden aria-modal="true" role="dialog" aria-label="查看大图与动作说明"><div class="viewer-top"><span class="v-count" id="vCount">01 / 380</span><button class="v-close" id="vClose" type="button">关闭</button></div><div class="viewer-body"><figure class="v-stage"><img id="vImg" src="" alt=""></figure><aside class="v-panel"><p class="v-code" id="vCode"></p><p class="v-swipe">左右滑动切换 · 下滑关闭</p><h2 class="v-name" id="vName"></h2><div class="v-sec"><h4>动作要点</h4><ul id="vPoints"></ul></div><div class="v-sec"><h4>拍摄提示</h4><p id="vTip"></p></div><p class="v-file" id="vFile"></p><div class="v-nav"><button id="vPrev" type="button">上一张</button><button id="vNext" type="button">下一张</button><button id="vFav" type="button" aria-pressed="false">收藏这一张</button></div></aside></div></div>
 <script>
 (function(){
   var groups = [].slice.call(document.querySelectorAll('.grp'));
@@ -2056,6 +2099,11 @@ img{display:block;max-width:100%}
     render();
     viewer.hidden = false;
     document.body.style.overflow = 'hidden';
+    if (!hintShown && window.matchMedia && matchMedia('(hover: none)').matches) {
+      hintShown = true;
+      showToast('左右滑动切换 · 下滑关闭');
+    }
+    pushCushion();
     vClose.focus();
   }
 
@@ -2149,6 +2197,64 @@ img{display:block;max-width:100%}
     else if (e.key === 'ArrowLeft') { step(-1); }
     else if (e.key === 'ArrowRight') { step(1); }
   });
+
+  /* ---------- 手机端：侧滑返回防护 + 查看器手势 ---------- */
+  var vStage = document.querySelector('.v-stage');
+  var toast = document.createElement('div');
+  toast.className = 'toast';
+  document.body.appendChild(toast);
+  var toastTimer = 0;
+  var hintShown = false;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('is-on'); }, 1700);
+  }
+
+  // 压一条同地址历史记录当缓冲：一次侧滑只吃掉缓冲，不会直接退出页面
+  function pushCushion(){
+    try { history.pushState({ mpl: 1 }, '', location.href); } catch (e) {}
+  }
+  function resetFilters(){
+    state.group = 'all'; state.cat = 'all'; state.slot = 'all'; apply();
+  }
+  pushCushion();
+  var lastBack = 0;
+  window.addEventListener('popstate', function(){
+    if (!viewer.hidden) { close(); lastBack = 0; pushCushion(); return; }
+    if (state.group !== 'all' || state.cat !== 'all' || state.slot !== 'all') {
+      resetFilters(); pushCushion(); return;
+    }
+    var now = Date.now();
+    if (now - lastBack < 1500) { history.back(); return; }
+    lastBack = now;
+    pushCushion();
+    showToast('再侧滑一次才退出图库');
+  });
+
+  // 查看器：左右滑切换、下滑关闭
+  var tx = 0, ty = 0, tt = 0, tracking = false;
+  if (vStage) {
+    vStage.addEventListener('touchstart', function(e){
+      if (e.touches.length !== 1) { return; }
+      tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now(); tracking = true;
+    }, { passive: true });
+    vStage.addEventListener('touchmove', function(e){
+      if (!tracking) { return; }
+      var dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty;
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8) { e.preventDefault(); }
+    }, { passive: false });
+    vStage.addEventListener('touchend', function(e){
+      if (!tracking) { return; }
+      tracking = false;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - tx, dy = t.clientY - ty, dt = Date.now() - tt;
+      if (dt > 900) { return; }
+      if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.2) { step(dx < 0 ? 1 : -1); }
+      else if (dy > 88 && Math.abs(dy) > Math.abs(dx) * 1.25) { close(); }
+    }, { passive: true });
+  }
 
   refreshFav();
   apply();

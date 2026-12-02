@@ -597,6 +597,7 @@ html, body { overscroll-behavior-x: none; }
     transform: translateX(-102%); transition: transform .22s ease; box-shadow: none;
   }
   .nav.is-open { transform: none; box-shadow: 0 0 40px rgba(20, 20, 18, .2); }
+  .nav { touch-action: pan-y; }
   .nav .wrap { padding: 0; margin: 0; max-width: none; }
   .nav .nav-top {
     display: flex; align-items: center; justify-content: space-between;
@@ -2339,6 +2340,48 @@ html, body { overscroll-behavior-x: none; }
     document.body.classList.remove('nav-lock');
     navToggle.setAttribute('aria-expanded', 'false');
   }
+  /* 侧栏左滑收回 */
+  var sw = { x: 0, y: 0, dx: 0, active: false, dragging: false };
+  navEl.addEventListener('touchstart', function(e){
+    if (!navEl.classList.contains('is-open') || e.touches.length !== 1) { return; }
+    var t = e.touches[0];
+    sw.x = t.clientX; sw.y = t.clientY; sw.dx = 0;
+    sw.active = true; sw.dragging = false;
+    navEl.style.transition = 'none';
+  }, { passive: true });
+  navEl.addEventListener('touchmove', function(e){
+    if (!sw.active) { return; }
+    var t = e.touches[0];
+    var dx = t.clientX - sw.x, dy = t.clientY - sw.y;
+    if (!sw.dragging) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) { return; }
+      if (dx > 0 || Math.abs(dy) > Math.abs(dx)) {
+        sw.active = false; navEl.style.transition = ''; navEl.style.transform = '';
+        return;
+      }
+      sw.dragging = true;
+    }
+    if (dx > 0) { dx = 0; }
+    sw.dx = dx;
+    navEl.style.transform = 'translateX(' + dx + 'px)';
+    if (e.cancelable) { e.preventDefault(); }
+  }, { passive: false });
+  function endSwipe(){
+    if (!sw.active) { navEl.style.transition = ''; return; }
+    sw.active = false;
+    navEl.style.transition = '';
+    var dx = sw.dx, moved = sw.dragging;
+    sw.dragging = false; sw.dx = 0;
+    if (moved && dx < -60) {
+      navEl.style.transform = 'translateX(' + dx + 'px)';
+      closeNav();
+      requestAnimationFrame(function(){ navEl.style.transform = ''; });
+    } else {
+      navEl.style.transform = '';
+    }
+  }
+  navEl.addEventListener('touchend', endSwipe);
+  navEl.addEventListener('touchcancel', endSwipe);
   navToggle.addEventListener('click', function(){
     if (navEl.classList.contains('is-open')) { closeNav(); } else { openNav(); }
   });

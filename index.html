@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>模特 Pose 图库 · 443 帧</title>
-<meta name="description" content="模特摆姿参考图库：气质系列 9 类 89 帧、场景系列 13 类 220 帧、实用系列 7 类 95 帧、机位系列 1 类 39 帧，共 443 帧；涵盖站姿、坐姿、半蹲、半坐、跪姿、卧姿、倚靠与走姿，可按系列、分类、姿势位三级筛选。">
+<title>模特 Pose 图库 · 467 帧</title>
+<meta name="description" content="模特摆姿参考图库：气质系列 9 类 89 帧、场景系列 13 类 220 帧、实用系列 7 类 119 帧、机位系列 1 类 39 帧，共 467 帧；涵盖站姿、坐姿、半蹲、半坐、跪姿、卧姿、倚靠与走姿，可按系列、分类、姿势位三级筛选。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23EDEDE9'/%3E%3Crect x='18' y='11' width='28' height='42' fill='none' stroke='%23171714' stroke-width='2'/%3E%3Ccircle cx='32' cy='25' r='5' fill='%23A33A2B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
@@ -240,8 +240,8 @@ img{display:block;max-width:100%}
 <header class="masthead"><div class="wrap masthead-in"><h1>模特 Pose 图库</h1><button class="nav-toggle" id="navToggle" type="button" aria-label="打开筛选" aria-controls="filterNav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>筛选</span></button></div></header>
 <nav class="nav" id="filterNav" aria-label="图库筛选"><div class="wrap"><div class="nav-top"><span class="nav-title">筛选</span><button class="nav-close" id="navClose" type="button" aria-label="收起筛选">×</button></div><div class="groups" id="grpRow"></div><div class="cats" id="catRow" hidden></div><div class="cats slots" id="slotRow"></div></div></nav>
 <div class="nav-scrim" id="navScrim" hidden></div>
-<main class="wrap"><section class="led"><div class="led-head"><h2 id="ledTitle">全部 · 443 帧</h2><button class="fav-clear" id="favClear" type="button" hidden>清空收藏</button></div></section><div class="grid" id="grid"></div></main>
-<div class="viewer" id="viewer" hidden aria-modal="true" role="dialog" aria-label="查看大图与动作说明"><div class="viewer-top"><span class="v-count" id="vCount">01 / 443</span><button class="v-close" id="vClose" type="button">关闭</button></div><div class="viewer-body"><figure class="v-stage"><img id="vImg" src="" alt=""></figure><aside class="v-panel"><p class="v-code" id="vCode"></p><p class="v-swipe">左右滑动切换 · 下滑关闭</p><h2 class="v-name" id="vName"></h2><div class="v-sec"><h4>动作要点</h4><ul id="vPoints"></ul></div><div class="v-sec"><h4>拍摄提示</h4><p id="vTip"></p></div><p class="v-file" id="vFile"></p><div class="v-nav"><button id="vPrev" type="button">上一张</button><button id="vNext" type="button">下一张</button><button id="vFav" type="button" aria-pressed="false">收藏这一张</button></div></aside></div></div>
+<main class="wrap"><section class="led"><div class="led-head"><h2 id="ledTitle">全部 · 467 帧</h2><button class="fav-clear" id="favClear" type="button" hidden>清空收藏</button></div></section><div class="grid" id="grid"></div></main>
+<div class="viewer" id="viewer" hidden aria-modal="true" role="dialog" aria-label="查看大图与动作说明"><div class="viewer-top"><span class="v-count" id="vCount">01 / 467</span><button class="v-close" id="vClose" type="button">关闭</button></div><div class="viewer-body"><figure class="v-stage"><img id="vImg" src="" alt=""></figure><aside class="v-panel"><p class="v-code" id="vCode"></p><p class="v-swipe">左右滑动切换 · 下滑关闭</p><h2 class="v-name" id="vName"></h2><div class="v-sec"><h4>动作要点</h4><ul id="vPoints"></ul></div><div class="v-sec"><h4>拍摄提示</h4><p id="vTip"></p></div><p class="v-file" id="vFile"></p><div class="v-nav"><button id="vPrev" type="button">上一张</button><button id="vNext" type="button">下一张</button><button id="vFav" type="button" aria-pressed="false">收藏这一张</button></div></aside></div></div>
 <div class="toast" id="toast"></div>
 <script>
 (() => {
@@ -655,6 +655,30 @@ const POSES = [
   ["cos-10","coser","ST","COS-10","举手挡光","一只手横到额前挡太阳，遮住眼睛上方||眯眼笑、微微仰头，另一手拎裙角||让光从侧上方来，手的影子落在脸上","太阳太晒就用这招，既解决睁不开眼，又给脸部补一块阴影层次。"],
   ["cos-11","coser","SE","COS-11","高台翘脚","找一处略高的石台或台阶坐下||一手托腮、一手撑在身后，一条腿翘起||机位放低一点往上拍，人脸会更精致","坐高台把腿放下来、脚尖翘起，腿线被拉长；托腮别真压脸，轻放就好。"],
   ["cos-12","coser","ST","COS-12","拎裙低头","机位压低从下往上拍，人微微俯身||双手拎起裙摆两侧，低头看自己的脚尖||一条腿向前点地，裙摆自然散开","蓝天当背景，低机位微微上仰；低头时别把下巴全藏起来，侧一点露轮廓。"],
+  ["cos-13","coser","ST","COS-13","猫耳手势","双手举到头顶两侧，手指弯成一对猫耳朵||歪头约 15°，抿嘴笑，别笑太开||拍到胸口以上，脸放在画面中上部","猫耳手势不是真学猫爪，指尖朝上、手肘向外打开，手臂才不挡脸；配一点腮红更出片。"],
+  ["cos-14","coser","ST","COS-14","头顶比心","双臂举过头顶，两只手在头顶合成爱心||一脚向前跨半步，身体侧倾、仰脸笑||头顶留白多一点，把手臂完整拍进去","举过头顶比心手臂别贴头，留出空隙让爱心轮廓清楚；画面往上多留一格，手臂才不被切掉。"],
+  ["cos-15","coser","ST","COS-15","送胯叉腰","胯向一侧送出去，肩膀往反方向偏一点||双手叉腰、手肘打开，挺胸收腹||下巴微抬，眼神往上挑，一条腿向前伸","站姿显腿长就靠「送胯」：重心放后腿、前腿放松伸直，腰线立刻有曲线，别两腿并直站。"],
+  ["cos-16","coser","SE","COS-16","双手比六","坐在矮台或窗台边，双腿并拢前伸||双手举到胸前，比出 6 的手势（拇指和小指伸出）||歪头浅笑，鞋尖朝镜头方向","坐姿把腿伸向镜头一角，腿会被透视拉长；比数字手势时手腕放松、手放脸旁比放胸前更俏皮。"],
+  ["cos-17","coser","ST","COS-17","比八侧身","侧身 45°，双手在脸侧比 8（拇指和食指成 L 形）||一高一低错开，别两个手势齐平||眼睛看镜头，嘴角微微上扬","手势一高一低、前后错开才有层次；拍近景收一点距离，用 2 倍焦段脸型更精致。"],
+  ["cos-18","coser","ST","COS-18","抱拳抬膝","单腿站稳，另一条腿屈膝抬起来||双手在胸前抱拳，手肘抬起成江湖礼||表情收住不笑，眼神坚定看镜头","抬膝时支撑脚略侧对镜头，裙摆往下压一点；中二角色的认真感来自「不笑」，越淡定越有戏。"],
+  ["cos-19","coser","ST","COS-19","俯身探镜","上身前倾探向镜头，头微低||一只手抬起来伸向镜头，手掌靠近镜头边缘||眼睛从刘海下往上看镜头，用广角拍","广角近拍手离镜头越近越大，脸放画面中上部；低头抬眼的视角比平拍更有压迫感。"],
+  ["cos-20","coser","ST","COS-20","敬礼眨眼","并腿站正，一只手抬到额前比敬礼手势||另一只手背在身后，肩膀放松||一只眼闭起 wink，嘴角上扬","敬礼手势手掌别真压额头，悬空 2 厘米更自然；wink 时同侧嘴角轻轻提起来才不僵。"],
+  ["cos-21","coser","ST","COS-21","折扇挡脸","打开一把折扇，挡住鼻梁以下半张脸||扇面正对镜头，只露出一双眼睛||侧身站立，扇子斜 30° 更显脸小","扇子道具挡脸是「显脸小神器」：挡住下半张脸只留眼睛，眼神越有戏越出片；浅色扇面还能当反光板。"],
+  ["cos-22","coser","ST","COS-22","撑伞回眸","撑开一把油纸伞，伞面斜在肩后||身体侧对镜头，回头看向镜头||伞柄靠肩、手轻握，别举太高挡住脸","伞当背景板比当遮阳工具好看：伞面在身后铺开做框架，人回眸看镜头，古风和二次元都通用。"],
+  ["cos-23","coser","ST","COS-23","负剑侧立","长剑背在身后，剑尖斜向上露出来||一手扶在剑柄上，侧身 45° 站直||挺胸微抬下巴，眼神冷静看镜头","刀剑类道具别正对镜头摆，斜背在身后露出一截才利落；侧身站、手扶剑柄，气场直接拉满。"],
+  ["cos-24","coser","ST","COS-24","抱刀回眸","带鞘长刀贴靠在肩侧，手扶刀柄||身体侧对镜头，回头从肩上看向镜头||头发稍微遮一点脸，侧逆光勾发丝","用逆光或侧逆光拍回眸，发丝会有一圈金边；刀身竖在脸旁就是天然的前景线条。"],
+  ["cos-25","coser","ST","COS-25","剑指镜头","一只手叉腰，另一只手双指并拢伸向镜头||手指略高于眼睛，直指镜头中心||侧身 30°，眼神认真盯住镜头","「剑指」是二次元出镜率最高的手势：两指并拢伸直、手腕微压，伸向镜头近大远小，中二感立刻出来。"],
+  ["cos-26","coser","ST","COS-26","抱拳行礼","正面站好，双手在胸前合抱成拳||微微低头，嘴角带笑看镜头||手肘自然垂，别耸肩","抱拳礼是中国风角色标配：两拳相抱放在胸口正中，肩放松、下巴微收，乖巧又带点江湖气。"],
+  ["cos-27","coser","ST","COS-27","下腰甩发","双脚分开站稳，上身向后侧方下腰||让长发顺着重力垂落散开||脸转向镜头，一只手自然放在身侧","长发角色拍「甩发」：下腰时先把头仰后，再连拍甩正，头发会像瀑布一样散开；逆光拍更有氛围。"],
+  ["cos-28","coser","ST","COS-28","转圈飞裙","摄影师站高处 45° 俯拍，人原地转圈||裙摆甩开成花苞，长发跟着飞起来||仰头看镜头，笑容放开","拍转圈用连拍 + 高机位：裙摆飞起来像一朵花，俯拍还能显脸小；转的时候步子小一点，裙摆才圆。"],
+  ["cos-29","coser","ST","COS-29","跳起招手","单腿跃起，另一条腿屈膝向后抬||一手压住裙摆防走光，一手高举打招呼||笑容灿烂，抓拍腾空瞬间","跳起来拍的关键是快门够快：提前对好焦、数三二一跳，连拍几张总能抓到腾空最高点。"],
+  ["cos-30","coser","ST","COS-30","踢腿飞扬","一脚踮地支撑，另一条小腿向后上方踢起||双手向两侧张开保持平衡||回头笑着看镜头，让裙摆被带飞","「小马撂蹄子」式踢腿：支撑腿站稳、后腿踢高过膝，裙摆被顶得飞起来，元气感直接溢出屏幕。"],
+  ["cos-31","coser","LY","COS-31","躺姿收下巴","平躺在浅色布面上，后颈下垫一只手||下巴微收，眼睛看向镜头||另一只手举一朵小花在胸前做点缀","躺着拍脸容易变压扁：后颈垫高一点、下巴内收；摄影师从头顶斜前方往下拍，脸型最好看。"],
+  ["cos-32","coser","LY","COS-32","侧躺撑头","侧躺在沙发或床面上，一只手臂撑起头||手臂与身体架出一个三角形||另一只手拿道具，抬眼看镜头","侧躺撑头时手臂架成三角形，构图更稳；眼神别太用力，微微抬起下巴看向镜头就有故事感。"],
+  ["cos-33","coser","LN","COS-33","靠栏回眸","找一段栏杆，一只手扶着栏杆边||身体侧对镜头，回头看向镜头微笑||让栏杆从左下角斜着穿过画面","栏杆是现成的引导线：人和栏杆成 45° 角，回头拍半身，背景虚化后画面干净又通透。"],
+  ["cos-34","coser","SE","COS-34","台阶抱膝","坐在台阶上，双腿屈起靠紧||双臂环抱膝盖，下巴轻轻搁在膝头||抬眼看向镜头，身体微微缩起来","抱膝坐姿显乖又显脸小：膝盖并拢当「支架」，下巴轻轻搁上去别真压，眼神从下往上看最惹人怜。"],
+  ["cos-35","coser","ST","COS-35","书包挡阳","双手把书包举到额前上方挡太阳||头微微歪着，从书包下沿露眼睛||嘴角上扬看镜头，鞋尖踮起来一点","没带遮阳道具就用手边的书包：挡住头顶阳光，脸上会有柔和阴影；书包举高一点别真遮住脸。"],
+  ["cos-36","coser","ST","COS-36","侧抬腿指","单腿站稳，另一条腿向侧前方抬起||双手向前伸出食指做「发射」手势||一只眼闭起瞄准镜头，嘴角带笑","抬腿 + 前伸手是元气少女杀：腿抬到腰以下就好，手伸向镜头方向、眼神跟着指尖走，动感立刻出来。"],
   ["angle-01","angle-low","ST","AG-01","低机位站姿","机位压到膝盖高度、镜头向上 12°，前脚向镜头伸出一脚掌、脚尖点地，重心压后腿||一手插袋一手垂在体侧，肩别跟着抬，腰背挺直||抬头看镜头，下巴略抬，脖子先往前送一点再抬","仰拍最容易拍出双下巴，下巴抬起前先把脖子往前送；广角别贴太近，鞋会大得离谱。",2],
   ["angle-02","angle-low","ST","AG-02","仰头挽发","侧身 45° 站定，下巴微抬，视线越过镜头上方，把下颌线亮出来||一手抬到耳后挽头发，手肘向前收，别让手臂挡住脸||另一只手往画面外延伸，肩颈拉长，锁骨打开","机位压到胸口以下再轻仰，背景只留天空和一条建筑边；头一低，仰拍就把脸拍圆了。",4],
   ["angle-03","angle-low","SE","AG-03","阶前斜坐","只坐台阶前沿三分之一，双腿朝镜头斜伸、一高一低，脚背绷直||一手撑在身后台阶上把肩打开，另一手搭膝||头微仰看镜头，上身与腿连成一条斜线，别弓背","机位跟台阶齐平往上拍，让台阶横线往画面里收，腿会显得比实际长一截。",2],

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>模特 Pose 图库 · 400 帧</title>
-<meta name="description" content="模特摆姿参考图库：气质系列 9 类 89 帧、场景系列 13 类 220 帧、实用系列 5 类 52 帧、机位系列 1 类 39 帧，共 400 帧；涵盖站姿、坐姿、半蹲、半坐、跪姿、卧姿、倚靠与走姿，可按系列、分类、姿势位三级筛选。">
+<title>模特 Pose 图库 · 412 帧</title>
+<meta name="description" content="模特摆姿参考图库：气质系列 9 类 89 帧、场景系列 13 类 220 帧、实用系列 6 类 64 帧、机位系列 1 类 39 帧，共 412 帧；涵盖站姿、坐姿、半蹲、半坐、跪姿、卧姿、倚靠与走姿，可按系列、分类、姿势位三级筛选。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23EDEDE9'/%3E%3Crect x='18' y='11' width='28' height='42' fill='none' stroke='%23171714' stroke-width='2'/%3E%3Ccircle cx='32' cy='25' r='5' fill='%23A33A2B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
@@ -240,15 +240,15 @@ img{display:block;max-width:100%}
 <header class="masthead"><div class="wrap masthead-in"><h1>模特 Pose 图库</h1><button class="nav-toggle" id="navToggle" type="button" aria-label="打开筛选" aria-controls="filterNav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>筛选</span></button></div></header>
 <nav class="nav" id="filterNav" aria-label="图库筛选"><div class="wrap"><div class="nav-top"><span class="nav-title">筛选</span><button class="nav-close" id="navClose" type="button" aria-label="收起筛选">×</button></div><div class="groups" id="grpRow"></div><div class="cats" id="catRow" hidden></div><div class="cats slots" id="slotRow"></div></div></nav>
 <div class="nav-scrim" id="navScrim" hidden></div>
-<main class="wrap"><section class="led"><div class="led-head"><h2 id="ledTitle">全部 · 400 帧</h2><button class="fav-clear" id="favClear" type="button" hidden>清空收藏</button></div></section><div class="grid" id="grid"></div></main>
-<div class="viewer" id="viewer" hidden aria-modal="true" role="dialog" aria-label="查看大图与动作说明"><div class="viewer-top"><span class="v-count" id="vCount">01 / 400</span><button class="v-close" id="vClose" type="button">关闭</button></div><div class="viewer-body"><figure class="v-stage"><img id="vImg" src="" alt=""></figure><aside class="v-panel"><p class="v-code" id="vCode"></p><p class="v-swipe">左右滑动切换 · 下滑关闭</p><h2 class="v-name" id="vName"></h2><div class="v-sec"><h4>动作要点</h4><ul id="vPoints"></ul></div><div class="v-sec"><h4>拍摄提示</h4><p id="vTip"></p></div><p class="v-file" id="vFile"></p><div class="v-nav"><button id="vPrev" type="button">上一张</button><button id="vNext" type="button">下一张</button><button id="vFav" type="button" aria-pressed="false">收藏这一张</button></div></aside></div></div>
+<main class="wrap"><section class="led"><div class="led-head"><h2 id="ledTitle">全部 · 412 帧</h2><button class="fav-clear" id="favClear" type="button" hidden>清空收藏</button></div></section><div class="grid" id="grid"></div></main>
+<div class="viewer" id="viewer" hidden aria-modal="true" role="dialog" aria-label="查看大图与动作说明"><div class="viewer-top"><span class="v-count" id="vCount">01 / 412</span><button class="v-close" id="vClose" type="button">关闭</button></div><div class="viewer-body"><figure class="v-stage"><img id="vImg" src="" alt=""></figure><aside class="v-panel"><p class="v-code" id="vCode"></p><p class="v-swipe">左右滑动切换 · 下滑关闭</p><h2 class="v-name" id="vName"></h2><div class="v-sec"><h4>动作要点</h4><ul id="vPoints"></ul></div><div class="v-sec"><h4>拍摄提示</h4><p id="vTip"></p></div><p class="v-file" id="vFile"></p><div class="v-nav"><button id="vPrev" type="button">上一张</button><button id="vNext" type="button">下一张</button><button id="vFav" type="button" aria-pressed="false">收藏这一张</button></div></aside></div></div>
 <div class="toast" id="toast"></div>
 <script>
 (() => {
 /* 分类与帧数据：统一由配置渲染 DOM，避免 400 次重复 HTML 模板 */
 const GROUPS = [["all","全部","全部"],["temper","气质","气质系列"],["scene","场景","场景系列"],["practical","实用","实用系列"],["angle","机位","机位"],["fav","收藏","收藏"]];
-const CATS = [["elegant","temper","端庄"],["glamour","temper","时尚性感"],["sweet","temper","甜美"],["cool","temper","酷飒"],["intellectual","temper","知性"],["relaxed","temper","慵懒"],["retro","temper","复古"],["sporty","temper","运动"],["jk","temper","JK 制服"],["landmark","scene","景点打卡"],["corridor","scene","楼道光影"],["street","scene","街头街拍"],["seaside","scene","海边度假"],["cafe","scene","咖啡店内"],["park","scene","公园绿地"],["rooftop","scene","天台城市"],["bookstore","scene","书店图书馆"],["garden","scene","花园"],["highrise","scene","高楼"],["castle","scene","城堡"],["qipao","scene","中式旗袍"],["hanfu","scene","古风汉服"],["halfbody","practical","半身照"],["fullbody","practical","全身照"],["stairs","practical","楼梯"],["posecard","practical","姿势卡"],["duo","practical","双人闺蜜"],["angle-low","angle","仰拍"],["angle-high","angle","俯拍"]];
-const SLOTS = [["all","全部姿势位"],["ST","站姿"],["SE","坐姿"],["SQ","半蹲"],["HS","半坐"],["KN","跪姿"],["LY","卧姿"],["LN","倚靠"],["WK","走姿"]];
+const CATS = [["elegant","temper","端庄"],["glamour","temper","时尚性感"],["sweet","temper","甜美"],["cool","temper","酷飒"],["intellectual","temper","知性"],["relaxed","temper","慵懒"],["retro","temper","复古"],["sporty","temper","运动"],["jk","temper","JK 制服"],["landmark","scene","景点打卡"],["corridor","scene","楼道光影"],["street","scene","街头街拍"],["seaside","scene","海边度假"],["cafe","scene","咖啡店内"],["park","scene","公园绿地"],["rooftop","scene","天台城市"],["bookstore","scene","书店图书馆"],["garden","scene","花园"],["highrise","scene","高楼"],["castle","scene","城堡"],["qipao","scene","中式旗袍"],["hanfu","scene","古风汉服"],["halfbody","practical","半身照"],["fullbody","practical","全身照"],["stairs","practical","楼梯"],["posecard","practical","姿势卡"],["duo","practical","双人闺蜜"],["detail","practical","局部特写"],["angle-low","angle","仰拍"],["angle-high","angle","俯拍"]];
+const SLOTS = [["all","全部姿势位"],["ST","站姿"],["SE","坐姿"],["SQ","半蹲"],["HS","半坐"],["KN","跪姿"],["LY","卧姿"],["LN","倚靠"],["WK","走姿"],["TC","特写"]];
 const METAS = [[720,960,"图像文件 1080×1440",0,0],[720,960,"图像文件 720×960 半身中景",1,0],[1080,1440,"图像文件 1080×1440",0,0],[864,1152,"图像文件 864×1152",0,0],[1080,1440,"图像文件 1080×1440 半身中景",1,0],[720,960,"图像文件 720×960",0,0],[1080,1440,"图像文件 1080×1440 全身",0,1]]; // [width, height, fileDesc, isHalfBody, isFullTag]
 const POSES = [
   ["elegant-01","elegant","ST","EL-01","正面站姿","双脚并拢、脚尖微错开，重心均分在两腿之间||双肩下沉后展，脊柱立直但不下腰塌背||双手在身前轻轻交叠，只露指尖，手背不外翻","米白高领针织配同色直筒半裙，低盘发与珍珠耳钉压住整体调性，减少配饰。"],
@@ -612,6 +612,18 @@ const POSES = [
   ["duo-02","duo","ST","DU-02","递手互动","两人紧贴并肩站立，同时向镜头方向伸出一只张开的手掌||伸出的手放在胸口下方偏外侧，避免挡住彼此脸部轮廓||利用前景手部略微虚化制造纵深感，表情轻快放开笑","把焦对在两人眼睛上、让伸向镜头的手自然虚化，互动感和层次感立刻拉开。",3],
   ["duo-03","duo","ST","DU-03","颔首相依","一人略退半步站于侧后方，双手轻扶前面同伴的上臂与肩侧||后方人物下巴轻靠在前人肩窝旁，形成高低错落的双人三角||前方人物身体略侧 20° 显肩窄，两人目光同步落向镜头","前后错半步比纯平排更显瘦，特别适合身高略有差别的闺蜜搭档，浅深撞色穿搭层次更清楚。",3],
   ["duo-04","duo","ST","DU-04","牵手转身","两人紧靠站立，双手在身前自然交握于腰腹下方||身体各自微微外侧形成对称收窄线条，头部向中间轻靠||两人同步微笑看镜头，表情自然松弛不僵硬","牵手把两人视线和构图连成闭合三角形，黑白或深浅撞色外套并排站立极具高级感。",3],
+  ["dt-01","detail","TC","DT-01","眼神特写","眼睛落在画面三分线交点，视线朝画面外留白方向||几缕发丝斜落额角做前景框景，只取额头到鼻梁附近||眼睑放松，睫毛根微微用力，眼神停在远处","特写用中长焦、大光圈，对焦点压在靠镜头那只眼睛的瞳孔上；背景只留干净浅色，让视线有落点。"],
+  ["dt-02","detail","TC","DT-02","侧颜轮廓","头与身体一起转向一侧，下巴朝镜头方向轻收||鼻尖微向外推，下颌线到耳后拉出清晰转折||眼神看向画面外，后颈向上拉长不缩肩","拍侧脸怕眼白多：眼睛顺着肩膀方向往前看；光放在面部前方，鼻梁和下颌线才有明暗交界。"],
+  ["dt-03","detail","TC","DT-03","唇与下颌线","嘴唇微张留一条细缝，舌尖轻抵上颚不露齿||下颌内收、颈部带长，头微微转向一侧||只取鼻尖以下到锁骨上方，发尾落在颈侧","只拍下半张脸时，焦点放在唇峰和下颌骨转角；光从侧上方来，下颌线的立体感最强。"],
+  ["dt-04","detail","TC","DT-04","双手捧脸","双手掌心轻托两颊，手指并拢向上落在眼侧||手肘收拢在胸前，掌心留空不挤压脸颊||头略偏向一侧，眼睛从指缝间看镜头","捧脸是托不是挤，掌心要留虚空；手背朝向镜头会显手宽，侧一点露出指侧线条更细。"],
+  ["dt-05","detail","TC","DT-05","双手遮脸","双手交叠抬到口鼻前，遮住下半张脸||手指放松留出缝隙，指节自然弯曲不攥拳||肩膀一高一低，头微侧，只把眼睛露出来","遮挡位置放在鼻梁以下最显脸小；手离镜头近半档会略虚，对焦一定锁在眼睛上。"],
+  ["dt-06","detail","TC","DT-06","手搭裤袋","手背朝外，从侧面 45° 入镜，五指微屈扣住裤袋边||手腕自然下垂，不攥拳也不用力扯裤袋||米白针织袖口与浅蓝牛仔裤形成干净的材质对比","拍手最忌讳正面拍手背：让手转成侧面、手指微弯，线条立刻修长；背景只留浅色虚化。"],
+  ["dt-07","detail","TC","DT-07","双手捧杯","双手环住杯身，手指自然分开轻贴杯壁||拇指轻搭杯沿，手腕放松不耸肩||杯子放在胸前偏下，给画面一个稳定的重心","拍手加道具时把焦距放大一点，手的比例更修长；杯子别举到脸前，放在锁骨以下最稳。"],
+  ["dt-08","detail","TC","DT-08","撩发耳后","一只手把耳侧头发撩到耳后，手指插进发根||指缝间留出几缕散落的发丝，露出耳廓||头微微偏向另一侧，侧颈线条拉开","拍「正在撩」的那一下，手指要有缝隙；背后给一点轮廓光，发丝边缘才有一圈亮边。"],
+  ["dt-09","detail","TC","DT-09","锁骨肩颈","一侧肩膀向前顶出，锁骨线条拉出来||脖颈向上伸展，下巴微抬但不仰头||一只手轻搭在对侧肩头，手指放松","拍锁骨别俯拍，机位与锁骨同高；侧光斜打下来，锁骨窝的阴影才立得住。"],
+  ["dt-10","detail","TC","DT-10","背影肩背","背对镜头站立，头发拨到一侧肩前||一侧肩下沉、另一侧略高，肩胛线微微内收||头转向侧下方，只露一点侧脸轮廓","背影要拍出线条，靠的是肩一高一低；后颈和肩背露出来，比正脸回头更有张力。"],
+  ["dt-11","detail","TC","DT-11","脚踝迈步","迈步瞬间前脚落地、后脚跟抬起||裤脚刚好落在脚踝上方，露出一截脚踝||镜头贴着地面低角度平拍，对焦点放在鞋与脚踝交界","拍脚踝用低机位贴着地，留一点地面线条；裤脚别堆在鞋面上，脚踝露出来才显细。"],
+  ["dt-12","detail","TC","DT-12","逆光发丝","站在侧逆光里，几缕头发被风轻轻吹起||发丝扫过脸颊和嘴角，头微微低下||眼睛看向光源方向，神情安静放松","逆光时让模特背靠光源，发丝会有一圈亮边；脸部稍微转向光源，别让人黑成剪影。"],
   ["angle-01","angle-low","ST","AG-01","低机位站姿","机位压到膝盖高度、镜头向上 12°，前脚向镜头伸出一脚掌、脚尖点地，重心压后腿||一手插袋一手垂在体侧，肩别跟着抬，腰背挺直||抬头看镜头，下巴略抬，脖子先往前送一点再抬","仰拍最容易拍出双下巴，下巴抬起前先把脖子往前送；广角别贴太近，鞋会大得离谱。",2],
   ["angle-02","angle-low","ST","AG-02","仰头挽发","侧身 45° 站定，下巴微抬，视线越过镜头上方，把下颌线亮出来||一手抬到耳后挽头发，手肘向前收，别让手臂挡住脸||另一只手往画面外延伸，肩颈拉长，锁骨打开","机位压到胸口以下再轻仰，背景只留天空和一条建筑边；头一低，仰拍就把脸拍圆了。",4],
   ["angle-03","angle-low","SE","AG-03","阶前斜坐","只坐台阶前沿三分之一，双腿朝镜头斜伸、一高一低，脚背绷直||一手撑在身后台阶上把肩打开，另一手搭膝||头微仰看镜头，上身与腿连成一条斜线，别弓背","机位跟台阶齐平往上拍，让台阶横线往画面里收，腿会显得比实际长一截。",2],
@@ -675,8 +687,8 @@ const gridEl = $('grid');
 const items = POSES.map(([id, cat, slot, code, name, pts, tip, mi = 0], i) => {
   const { group, label: catName } = catMap[cat];
   const [w, h, file, hb, full] = METAS[mi];
-  const slotName = (hb ? '半身·' : '') + slotMap[slot];
-  const capCat = `${catName} · ${hb ? '半身' : full ? '全身' : slotMap[slot]}`;
+  const slotName = cat === 'detail' ? '' : (hb ? '半身·' : '') + slotMap[slot];
+  const capCat = cat === 'detail' ? catName : `${catName} · ${hb ? '半身' : full ? '全身' : slotMap[slot]}`;
   const alt = `${capCat} · ${name}`;
   const src = `assets/${cat.startsWith('angle-') ? 'angle' : cat}/${code.toLowerCase()}.webp`;
   return { id, group, cat, catName, slot, slotName, code, name, points: pts.split('||'), tip, file, hb, src, w, h, capCat, alt, eager: i < 6 };
@@ -785,7 +797,7 @@ function renderViewer() {
   const card = list[cur]; if (!card) return;
   const m = itemById[card.dataset.id], onFav = favs.has(m.id);
   vCount.textContent = `${pad(cur + 1)} / ${pad(list.length)}`;
-  vCode.textContent = `${m.code} · ${m.catName} · ${m.slotName}`;
+  vCode.textContent = [m.code, m.catName, m.slotName].filter(Boolean).join(' · ');
   vName.textContent = m.name;
   vPoints.innerHTML = m.points.map(p => `<li>${p}</li>`).join('');
   vTip.textContent = m.tip; vFile.textContent = m.file;

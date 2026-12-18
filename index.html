@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>模特 Pose 图库 · 431 帧</title>
-<meta name="description" content="模特摆姿参考图库：气质系列 9 类 89 帧、场景系列 13 类 220 帧、实用系列 6 类 83 帧、机位系列 1 类 39 帧，共 431 帧；涵盖站姿、坐姿、半蹲、半坐、跪姿、卧姿、倚靠与走姿，可按系列、分类、姿势位三级筛选。">
+<title>模特 Pose 图库 · 443 帧</title>
+<meta name="description" content="模特摆姿参考图库：气质系列 9 类 89 帧、场景系列 13 类 220 帧、实用系列 7 类 95 帧、机位系列 1 类 39 帧，共 443 帧；涵盖站姿、坐姿、半蹲、半坐、跪姿、卧姿、倚靠与走姿，可按系列、分类、姿势位三级筛选。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23EDEDE9'/%3E%3Crect x='18' y='11' width='28' height='42' fill='none' stroke='%23171714' stroke-width='2'/%3E%3Ccircle cx='32' cy='25' r='5' fill='%23A33A2B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
@@ -240,14 +240,14 @@ img{display:block;max-width:100%}
 <header class="masthead"><div class="wrap masthead-in"><h1>模特 Pose 图库</h1><button class="nav-toggle" id="navToggle" type="button" aria-label="打开筛选" aria-controls="filterNav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>筛选</span></button></div></header>
 <nav class="nav" id="filterNav" aria-label="图库筛选"><div class="wrap"><div class="nav-top"><span class="nav-title">筛选</span><button class="nav-close" id="navClose" type="button" aria-label="收起筛选">×</button></div><div class="groups" id="grpRow"></div><div class="cats" id="catRow" hidden></div><div class="cats slots" id="slotRow"></div></div></nav>
 <div class="nav-scrim" id="navScrim" hidden></div>
-<main class="wrap"><section class="led"><div class="led-head"><h2 id="ledTitle">全部 · 431 帧</h2><button class="fav-clear" id="favClear" type="button" hidden>清空收藏</button></div></section><div class="grid" id="grid"></div></main>
-<div class="viewer" id="viewer" hidden aria-modal="true" role="dialog" aria-label="查看大图与动作说明"><div class="viewer-top"><span class="v-count" id="vCount">01 / 431</span><button class="v-close" id="vClose" type="button">关闭</button></div><div class="viewer-body"><figure class="v-stage"><img id="vImg" src="" alt=""></figure><aside class="v-panel"><p class="v-code" id="vCode"></p><p class="v-swipe">左右滑动切换 · 下滑关闭</p><h2 class="v-name" id="vName"></h2><div class="v-sec"><h4>动作要点</h4><ul id="vPoints"></ul></div><div class="v-sec"><h4>拍摄提示</h4><p id="vTip"></p></div><p class="v-file" id="vFile"></p><div class="v-nav"><button id="vPrev" type="button">上一张</button><button id="vNext" type="button">下一张</button><button id="vFav" type="button" aria-pressed="false">收藏这一张</button></div></aside></div></div>
+<main class="wrap"><section class="led"><div class="led-head"><h2 id="ledTitle">全部 · 443 帧</h2><button class="fav-clear" id="favClear" type="button" hidden>清空收藏</button></div></section><div class="grid" id="grid"></div></main>
+<div class="viewer" id="viewer" hidden aria-modal="true" role="dialog" aria-label="查看大图与动作说明"><div class="viewer-top"><span class="v-count" id="vCount">01 / 443</span><button class="v-close" id="vClose" type="button">关闭</button></div><div class="viewer-body"><figure class="v-stage"><img id="vImg" src="" alt=""></figure><aside class="v-panel"><p class="v-code" id="vCode"></p><p class="v-swipe">左右滑动切换 · 下滑关闭</p><h2 class="v-name" id="vName"></h2><div class="v-sec"><h4>动作要点</h4><ul id="vPoints"></ul></div><div class="v-sec"><h4>拍摄提示</h4><p id="vTip"></p></div><p class="v-file" id="vFile"></p><div class="v-nav"><button id="vPrev" type="button">上一张</button><button id="vNext" type="button">下一张</button><button id="vFav" type="button" aria-pressed="false">收藏这一张</button></div></aside></div></div>
 <div class="toast" id="toast"></div>
 <script>
 (() => {
 /* 分类与帧数据：统一由配置渲染 DOM，避免 400 次重复 HTML 模板 */
 const GROUPS = [["all","全部","全部"],["temper","气质","气质系列"],["scene","场景","场景系列"],["practical","实用","实用系列"],["angle","机位","机位"],["fav","收藏","收藏"]];
-const CATS = [["elegant","temper","端庄"],["glamour","temper","时尚性感"],["sweet","temper","甜美"],["cool","temper","酷飒"],["intellectual","temper","知性"],["relaxed","temper","慵懒"],["retro","temper","复古"],["sporty","temper","运动"],["jk","temper","JK 制服"],["landmark","scene","景点打卡"],["corridor","scene","楼道光影"],["street","scene","街头街拍"],["seaside","scene","海边度假"],["cafe","scene","咖啡店内"],["park","scene","公园绿地"],["rooftop","scene","天台城市"],["bookstore","scene","书店图书馆"],["garden","scene","花园"],["highrise","scene","高楼"],["castle","scene","城堡"],["qipao","scene","中式旗袍"],["hanfu","scene","古风汉服"],["halfbody","practical","半身照"],["fullbody","practical","全身照"],["stairs","practical","楼梯"],["posecard","practical","姿势卡"],["duo","practical","双人闺蜜"],["detail","practical","局部特写"],["angle-low","angle","仰拍"],["angle-high","angle","俯拍"]];
+const CATS = [["elegant","temper","端庄"],["glamour","temper","时尚性感"],["sweet","temper","甜美"],["cool","temper","酷飒"],["intellectual","temper","知性"],["relaxed","temper","慵懒"],["retro","temper","复古"],["sporty","temper","运动"],["jk","temper","JK 制服"],["landmark","scene","景点打卡"],["corridor","scene","楼道光影"],["street","scene","街头街拍"],["seaside","scene","海边度假"],["cafe","scene","咖啡店内"],["park","scene","公园绿地"],["rooftop","scene","天台城市"],["bookstore","scene","书店图书馆"],["garden","scene","花园"],["highrise","scene","高楼"],["castle","scene","城堡"],["qipao","scene","中式旗袍"],["hanfu","scene","古风汉服"],["halfbody","practical","半身照"],["fullbody","practical","全身照"],["stairs","practical","楼梯"],["posecard","practical","姿势卡"],["duo","practical","双人闺蜜"],["detail","practical","局部特写"],["coser","practical","二次元 Cos"],["angle-low","angle","仰拍"],["angle-high","angle","俯拍"]];
 const SLOTS = [["all","全部姿势位"],["ST","站姿"],["SE","坐姿"],["SQ","半蹲"],["HS","半坐"],["KN","跪姿"],["LY","卧姿"],["LN","倚靠"],["WK","走姿"],["TC","特写"]];
 const METAS = [[720,960,"图像文件 1080×1440",0,0],[720,960,"图像文件 720×960 半身中景",1,0],[1080,1440,"图像文件 1080×1440",0,0],[864,1152,"图像文件 864×1152",0,0],[1080,1440,"图像文件 1080×1440 半身中景",1,0],[720,960,"图像文件 720×960",0,0],[1080,1440,"图像文件 1080×1440 全身",0,1]]; // [width, height, fileDesc, isHalfBody, isFullTag]
 const POSES = [
@@ -643,6 +643,18 @@ const POSES = [
   ["dt-29","detail","TC","DT-29","透明雨伞","撑一把透明伞，伞沿压到额头上方||从伞下抬头看镜头，雨珠在脸前虚成光点||伞稍微向前倾，伞骨和脸错开","伞面要干净没有印花；侧逆光下伞上的水珠才会亮成一圈。"],
   ["dt-30","detail","TC","DT-30","书页遮脸","翻开的书竖着捧在脸前，遮住口鼻只露眼睛||书脊稍微歪向一侧，别把两只眼都挡住||眼睛从书页上方看镜头，眉毛放松","书页离镜头近一点虚成前景；光从侧前方照书页，纸面反光会顺带提亮脸。"],
   ["dt-31","detail","TC","DT-31","玻璃倒影","隔着一面玻璃拍，让街灯和霓虹的倒影叠在脸上||脸贴近玻璃，倒影和眼睛错开不要重合||对焦锁眼睛，倒影留在脸颊和肩头","夜里拍冷暖两种光才明显；倒影别压在眼睛上，落在脸颊最出片。"],
+  ["cos-01","coser","ST","COS-01","动漫长腿","手机与胯部齐平，人物放在画面中下两格||一脚在前交叉点地，脚尖贴近画面底边||一手拎裙摆、一手比 V，抬头看镜头","拍全身把机位降到胯部、镜头微仰：脚贴底、头顶留白，腿直接拉长一截。"],
+  ["cos-02","coser","ST","COS-02","三分线半身","往后退两步再开 2 倍，眼睛卡在画面上三分线||侧身 45°，一只眼 wink、手在脸侧比猫爪||下巴微收，肩膀侧过来显脸小","半身机位与人脸平行，眼睛放上三分线、人物居中偏下，脸和比例都在线。"],
+  ["cos-03","coser","SQ","COS-03","蹲姿比心","摄影师跟你一起蹲下来，机位和脸齐平||并膝蹲、腰背立住，别整个人蜷成一团||双手在膝前捧出心形，抬头笑看镜头","拍蹲姿别站高处往下拍，摄影师下蹲才不压个子，裙摆也能自然铺开。"],
+  ["cos-04","coser","ST","COS-04","侧身甩裙","身体背对镜头三分之一，回头看镜头||一手向后轻甩裙摆，抓拍到裙角扬起||人物放画面右下，左上留出氛围空间","侧身时摄影师往侧面移半步，裙摆甩起来再连拍；逆光下发丝会有一圈亮边。"],
+  ["cos-05","coser","ST","COS-05","仰拍收下巴","低机位往上拍时，侧一点身、下巴内收||眼睛看向镜头下方或远方，别直直瞪镜头||一手按额、一手叉腰，上身前倾","仰拍最怕双下巴：身子前探、下巴收住、眼睛看远处，三个动作一起做。"],
+  ["cos-06","coser","ST","COS-06","仰拍挡脸","侧身 30° 再让相机从下往上拍||一只手张开挡在下巴和半张脸前||只露一双眼睛看镜头，头顶留一点天空","仰拍显脸圆就用手指挡掉下半张脸，肩膀先对好方向再拍。"],
+  ["cos-07","coser","ST","COS-07","广角伸手","打开 0.5 倍广角，镜头举高往下拍||一只手伸向镜头边缘，手掌在近处被放大||人在画面中心，脸看向镜头、另一手比 V","鱼眼感靠「近大远小」：手越靠边越大、脸放中心，冲击力立刻出来。"],
+  ["cos-08","coser","ST","COS-08","俯拍提裙","相机举到 45° 高处俯拍全身||一手提裙摆、一手举手比 V||人站画面正中，仰起脸看镜头上边框","俯拍会压个子，所以人要站正中、裙摆散开，抬头看镜头上沿才显脸小。"],
+  ["cos-09","coser","SE","COS-09","抱杖仰头","坐姿，双手把道具抱在胸前抱紧||仰头闭眼，嘴角带笑，放松乖巧||腿往一侧并拢，鞋尖点地","动作废就抱紧道具仰头闭眼，比硬看镜头自然；逆光下发丝和裙摆更有氛围。"],
+  ["cos-10","coser","ST","COS-10","举手挡光","一只手横到额前挡太阳，遮住眼睛上方||眯眼笑、微微仰头，另一手拎裙角||让光从侧上方来，手的影子落在脸上","太阳太晒就用这招，既解决睁不开眼，又给脸部补一块阴影层次。"],
+  ["cos-11","coser","SE","COS-11","高台翘脚","找一处略高的石台或台阶坐下||一手托腮、一手撑在身后，一条腿翘起||机位放低一点往上拍，人脸会更精致","坐高台把腿放下来、脚尖翘起，腿线被拉长；托腮别真压脸，轻放就好。"],
+  ["cos-12","coser","ST","COS-12","拎裙低头","机位压低从下往上拍，人微微俯身||双手拎起裙摆两侧，低头看自己的脚尖||一条腿向前点地，裙摆自然散开","蓝天当背景，低机位微微上仰；低头时别把下巴全藏起来，侧一点露轮廓。"],
   ["angle-01","angle-low","ST","AG-01","低机位站姿","机位压到膝盖高度、镜头向上 12°，前脚向镜头伸出一脚掌、脚尖点地，重心压后腿||一手插袋一手垂在体侧，肩别跟着抬，腰背挺直||抬头看镜头，下巴略抬，脖子先往前送一点再抬","仰拍最容易拍出双下巴，下巴抬起前先把脖子往前送；广角别贴太近，鞋会大得离谱。",2],
   ["angle-02","angle-low","ST","AG-02","仰头挽发","侧身 45° 站定，下巴微抬，视线越过镜头上方，把下颌线亮出来||一手抬到耳后挽头发，手肘向前收，别让手臂挡住脸||另一只手往画面外延伸，肩颈拉长，锁骨打开","机位压到胸口以下再轻仰，背景只留天空和一条建筑边；头一低，仰拍就把脸拍圆了。",4],
   ["angle-03","angle-low","SE","AG-03","阶前斜坐","只坐台阶前沿三分之一，双腿朝镜头斜伸、一高一低，脚背绷直||一手撑在身后台阶上把肩打开，另一手搭膝||头微仰看镜头，上身与腿连成一条斜线，别弓背","机位跟台阶齐平往上拍，让台阶横线往画面里收，腿会显得比实际长一截。",2],
